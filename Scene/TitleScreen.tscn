@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://dr44feug5bvki"]
+
+[ext_resource type="PackedScene" uid="uid://d1nv3vwckl4r4" path="res://addons/game_menu_kit/main_menu.tscn" id="1_jm1qo"]
+[ext_resource type="Script" uid="uid://vnyk5ovygrox" path="res://Scene/TruckMainMenu.gd" id="2_o6p4s"]
+[ext_resource type="Texture2D" uid="uid://cl5md3gki8mwh" path="res://Images/Menu/ElEuroTruckSim.png" id="3_hq1p4"]
+
+[node name="TitleScreen" type="Control" unique_id=1071471298]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="MainMenu" parent="." unique_id=1387596138 instance=ExtResource("1_jm1qo")]
+layout_mode = 1
+script = ExtResource("2_o6p4s")
+background_image = ExtResource("3_hq1p4")
+kicker = "EL TRUCK SIM"
+title_lines = PackedStringArray("EuroTruckElSim")
+new_game_scene = "uid://jhpc6ff33uf0"

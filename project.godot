@@ -11,9 +11,13 @@ config_version=5
 [application]
 
 config/name="EuroTruckElSim"
-run/main_scene="uid://jhpc6ff33uf0"
+run/main_scene="uid://dr44feug5bvki"
 config/features=PackedStringArray("4.7", "C#", "Forward Plus")
 config/icon="res://icon.svg"
+
+[autoload]
+
+MenuKit="*uid://c38o2gqmmdl3a"
 
 [display]
 
@@ -23,6 +27,10 @@ window/stretch/aspect="expand"
 [dotnet]
 
 project/assembly_name="EuroTruckElSim"
+
+[editor_plugins]
+
+enabled=PackedStringArray("res://addons/game_menu_kit/plugin.cfg")
 
 [input]
 
@@ -46,6 +54,5 @@ move_right={
 [rendering]
 
 textures/canvas_textures/default_texture_filter=0
-environment/defaults/default_clear_color=Color(0.373, 0.804, 0.894, 1)
-
 rendering_device/driver.windows="d3d12"
+environment/defaults/default_clear_color=Color(0.373, 0.804, 0.894, 1)
