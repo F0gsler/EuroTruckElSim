@@ -4,14 +4,14 @@ using Godot;
 // MissionManager = det der får missionerne til at virke i spillet.
 //
 // Scriptet sidder på noden "Missions" i main.tscn. Under den ligger tre
-// Marker2D-noder: "Pickup", "Delivery" og "Charger". Det er de tre felter,
+// Marker2D-noder: "Pickup", "Delivery" og "Charger". Det er de tre stop,
 // man skal køre hen til.
 //
 // Reglerne (hvor mange kasser, batteri, penge) står i MissionProgress.cs.
 // Denne fil sørger for alt det, man SER og GØR i spillet:
-//   - Tegner de farvede felter på vejen.
+//   - Skriver navnet over hvert stop (PICKUP, DELIVERY, CHARGER).
 //   - Viser teksten øverst til venstre (pung, opgave, batteri osv.).
-//   - Holder øje med, om man trykker E ved det rigtige felt.
+//   - Holder øje med, om man trykker E ved det rigtige stop.
 //   - Lægger penge i pungen, når man afleverer.
 // =====================================================================
 public partial class MissionManager : Node2D
@@ -19,19 +19,14 @@ public partial class MissionManager : Node2D
 	// Reglerne for missionerne (se MissionProgress.cs).
 	private readonly MissionProgress _missions = new();
 
-	// De tre felter i verden (Pickup, Delivery, Charger). Et "array" ([])
-	// er en liste med en fast længde. Her er der plads til 3 felter.
-	private readonly Marker2D[] _stops = new Marker2D[BayStyles.Length];
+	// De tre stop i verden (Pickup, Delivery, Charger). Et "array" ([])
+	// er en liste med en fast længde. Her er der plads til 3 stop.
+	private readonly Marker2D[] _stops = new Marker2D[StopNames.Length];
 
-	// Navn og farve for hvert felt, i samme rækkefølge som trinnene i MissionProgress:
-	//   0 = Pickup (gul), 1 = Delivery (blå), 2 = Charger (grøn).
+	// Navnet på hvert stop, i samme rækkefølge som trinnene i MissionProgress:
+	//   0 = Pickup (varehuset), 1 = Delivery (huset), 2 = Charger (tankstationen).
 	// Navnet skal være præcis det samme som nodens navn i main.tscn.
-	private static readonly (string NodeName, Color Color)[] BayStyles =
-	{
-		("Pickup", Colors.Goldenrod),
-		("Delivery", Colors.CornflowerBlue),
-		("Charger", Colors.MediumSeaGreen)
-	};
+	private static readonly string[] StopNames = { "Pickup", "Delivery", "Charger" };
 
 	// Ting vi skal bruge igen og igen. De bliver sat i _Ready nedenfor.
 	private Truck _truck;                   // Lastbilen
@@ -50,17 +45,17 @@ public partial class MissionManager : Node2D
 		_truck = GetNode<Truck>("../Truck");
 		_truckShape = _truck.GetNode<CollisionShape2D>("CollisionShape2D");
 
-		// Gå igennem de tre felter én ad gangen (i = 0, 1, 2).
+		// Gå igennem de tre stop én ad gangen (i = 0, 1, 2).
 		for (int i = 0; i < _stops.Length; i++)
 		{
-			// Find feltet i scenen ud fra navnet.
-			_stops[i] = GetNode<Marker2D>(BayStyles[i].NodeName);
+			// Find stoppet i scenen ud fra navnet.
+			_stops[i] = GetNode<Marker2D>(StopNames[i]);
 
-			// Sæt en tekst over feltet med dets navn med STORE bogstaver (fx "PICKUP").
+			// Sæt en tekst over stoppet med dets navn med STORE bogstaver (fx "PICKUP").
 			_stops[i].AddChild(new Label
 			{
-				Text = BayStyles[i].NodeName.ToUpperInvariant(),
-				Position = new Vector2(-100, -230),   // Over feltet
+				Text = StopNames[i].ToUpperInvariant(),
+				Position = new Vector2(-100, -230),   // Over stoppet
 				Size = new Vector2(200, 30),
 				HorizontalAlignment = HorizontalAlignment.Center
 			});
@@ -142,7 +137,7 @@ public partial class MissionManager : Node2D
 		// Har spilleren trykket E?
 		if (_interactRequested)
 		{
-			// Tjek alle tre felter. Holder vi ved et af dem, så prøv at
+			// Tjek alle tre stop. Holder vi ved et af dem, så prøv at
 			// hente/aflevere der. Interact giver penge tilbage, hvis vi
 			// afleverede, og dem lægger vi i pungen.
 			for (int i = 0; i < _stops.Length; i++)
@@ -154,21 +149,19 @@ public partial class MissionManager : Node2D
 			_interactRequested = false;
 		}
 
-		// Lad batteriet op, hvis vi holder stille ved laderen (det grønne felt).
+		// Lad batteriet op, hvis vi holder stille ved laderen (tankstationen).
 		_missions.TickCharge(delta, parked && AtStop((int)MissionProgress.Stage.Charge));
 
 		// Vis kun den gule kasse, hvis vi har last med.
 		_cargo.Visible = _missions.HasCargo;
 
-		// Opdater teksten øverst og tegn felterne igen (så det aktive felt får tyk kant).
+		// Opdater teksten øverst.
 		UpdateHud();
-		QueueRedraw();
 	}
 
-	// Holder lastbilen i felt nummer "index"?
-	// Svarer true, hvis lastbilens midte er højst 60 pixels fra feltets midte
+	// Holder lastbilen i stop nummer "index"?
+	// Svarer true, hvis lastbilens midte er højst 60 pixels fra stoppets midte
 	// vandret, og højst 20 pixels lodret.
-	// Even the longest truck (600 px) fits in a 680x260 bay within these bounds.
 	private bool AtStop(int index)
 	{
 		Vector2 offset = _truckShape.GlobalPosition - _stops[index].GlobalPosition;
@@ -186,19 +179,19 @@ public partial class MissionManager : Node2D
 		// "_" betyder "alle andre", her trinnet Charge.
 		string objective = _missions.Current switch
 		{
-			MissionProgress.Stage.Pickup => "1/3 Hent: parkér i det gule felt og tryk E.",
-			MissionProgress.Stage.Delivery => "2/3 Aflever: parkér i det blå felt og tryk E.",
-			_ => "3/3 Lad op: hold stille i det grønne felt til 80%."
+			MissionProgress.Stage.Pickup => "1/3 Hent: parkér ved varehuset og tryk E.",
+			MissionProgress.Stage.Delivery => "2/3 Aflever: parkér ved huset og tryk E.",
+			_ => "3/3 Lad op: hold stille ved tankstationen til 80%."
 		};
 
-		// Fortæl spilleren, hvilken vej de skal køre for at nå det næste felt.
+		// Fortæl spilleren, hvilken vej de skal køre for at nå det næste stop.
 		string direction;
-		int target = (int)_missions.Current; // Nummeret på det felt vi skal hen til
+		int target = (int)_missions.Current; // Nummeret på det stop vi skal hen til
 		float distance = _stops[target].GlobalPosition.X - _truckShape.GlobalPosition.X;
 		if (AtStop(target))
 			direction = " | Du er fremme";
 		else
-			// Er afstanden større end 0, ligger feltet til højre, ellers til venstre.
+			// Er afstanden større end 0, ligger stoppet til højre, ellers til venstre.
 			// "? :" betyder: hvis (betingelse) så det første, ellers det andet.
 			direction = distance > 0 ? " | Kør HØJRE >>" : " | << Kør VENSTRE";
 
@@ -211,27 +204,5 @@ public partial class MissionManager : Node2D
 
 		// Opdater batteri-bjælken.
 		_battery.Value = _missions.BatteryPercent;
-	}
-
-	// _Draw tegner de farvede felter på vejen.
-	// Den kører, når vi kalder QueueRedraw() (se _PhysicsProcess).
-	public override void _Draw()
-	{
-		for (int i = 0; i < _stops.Length; i++)
-		{
-			// Spring over, hvis feltet ikke er fundet endnu.
-			if (_stops[i] == null) continue;
-
-			// Et rektangel på 680 x 260 pixels med feltet i midten.
-			var bay = new Rect2(_stops[i].Position - new Vector2(340, 150), new Vector2(680, 260));
-			Color color = BayStyles[i].Color;
-
-			// Tegn feltet næsten gennemsigtigt (0.18 = 18 % synligt).
-			DrawRect(bay, new Color(color, 0.18f));
-
-			// Tegn en kant om feltet. Det felt, man skal hen til nu, får
-			// en tyk kant (5), de andre en tynd kant (2).
-			DrawRect(bay, color, false, (int)_missions.Current == i ? 5f : 2f);
-		}
 	}
 }
