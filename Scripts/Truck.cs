@@ -1,6 +1,5 @@
 using Godot;
 
-<<<<<<< HEAD
 // =====================================================================
 // Truck = selve lastbilen, som spilleren styrer.
 //
@@ -24,15 +23,6 @@ public partial class Truck : CharacterBody2D
 	[Export] public int Money = 0; // Din pung
 
 	// _Ready kører ÉN gang, lige når spillet starter og lastbilen er klar.
-=======
-// Lastbilen som spilleren styrer
-public partial class Truck : CharacterBody2D
-{
-	[Export] public TruckHandling Handling; // Den lastbil-model vi kører i nu
-	[Export] public int Money = 0; // Din pung
-
-	// Kører en gang når spillet starter
->>>>>>> e255fff2bc2c316fcba5a11a4e9361d4312f6dea
 	public override void _Ready()
 	{
 		// Sæt billedet osv. ud fra den lastbil, vi starter med.
@@ -44,7 +34,6 @@ public partial class Truck : CharacterBody2D
 	{
 		// Husk den nye lastbil, så farten og antal kasser også skifter.
 		Handling = handling;
-<<<<<<< HEAD
 
 		// Find barnet "Sprite2D" (den node der viser billedet) og giv den
 		// den nye lastbils billede.
@@ -61,15 +50,6 @@ public partial class Truck : CharacterBody2D
 		//    1 = højre (D eller højre pil)
 		// Navnene "move_left" og "move_right" er sat op under
 		// Project -> Project Settings -> Input Map.
-=======
-		GetNode<Sprite2D>("Sprite2D").Texture = handling.Image; // Skift billedet
-	}
-
-	// Kører mange gange i sekundet
-	public override void _PhysicsProcess(double delta)
-	{
-		// -1 = venstre, 1 = højre, 0 = står stille
->>>>>>> e255fff2bc2c316fcba5a11a4e9361d4312f6dea
 		float retning = Input.GetAxis("move_left", "move_right");
 
 		// Vend billedet efter hvilken vej man kører.
@@ -85,12 +65,8 @@ public partial class Truck : CharacterBody2D
 			GetNode<Sprite2D>("Sprite2D").FlipH = false;
 		}
 
-<<<<<<< HEAD
 		// Velocity = hastighed og retning. X er vandret (venstre/højre),
 		// Y er lodret. Y er 0, så lastbilen kun kører vandret.
-=======
-		// Flyt lastbilen
->>>>>>> e255fff2bc2c316fcba5a11a4e9361d4312f6dea
 		Velocity = new Vector2(retning * Handling.Speed, 0);
 
 		// MoveAndSlide flytter lastbilen ud fra Velocity.
