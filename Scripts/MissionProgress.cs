@@ -44,7 +44,7 @@ public sealed class MissionProgress
 	public const float ChargeTarget = 80f;     // Batteriet er "fuldt" ved 80 %
 	public const float ChargePerSecond = 10f;  // Hvor mange procent batteriet lader pr. sekund
 	public const float TripBatteryCost = 40f;  // Hvor mange procent en tur bruger
-	public const int PayPerCrate = 10000000;        // Hvor mange kr man får pr. kasse
+	public const int PayPerCrate = 500;        // Hvor mange kr man får pr. kasse
 
 	// Kaldes når spilleren trykker E ved et af felterne.
 	//   location = hvilket felt lastbilen holder ved
