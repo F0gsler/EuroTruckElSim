@@ -34,7 +34,6 @@ public partial class MissionManager : Node2D
 	private Label _status;                  // Teksten med opgave, kasser, batteri og ture
 	private Label _money;                   // Teksten "Pung: X kr"
 	private ProgressBar _battery;           // Batteri-bjælken
-	private Polygon2D _cargo;               // Den gule kasse oven på lastbilen
 	private bool _interactRequested;        // Bliver true, når man trykker E
 
 	// _Ready kører ÉN gang, når spillet starter.
@@ -60,15 +59,6 @@ public partial class MissionManager : Node2D
 				HorizontalAlignment = HorizontalAlignment.Center
 			});
 		}
-
-		// Lav den gule kasse, der vises oven på lastbilen, når man har last med.
-		// Polygon er de fire hjørner af kassen. Den er skjult fra start.
-		_cargo = new Polygon2D
-		{
-			Polygon = new[] { new Vector2(-30, -164), new Vector2(30, -164), new Vector2(30, -104), new Vector2(-30, -104) },
-			Color = Colors.Goldenrod, Visible = false
-		};
-		_truck.AddChild(_cargo); // Sæt kassen på lastbilen, så den kører med
 
 		// Lav teksten og batteri-bjælken øverst til venstre.
 		CreateHud();
@@ -151,9 +141,6 @@ public partial class MissionManager : Node2D
 
 		// Lad batteriet op, hvis vi holder stille ved laderen (tankstationen).
 		_missions.TickCharge(delta, parked && AtStop((int)MissionProgress.Stage.Charge));
-
-		// Vis kun den gule kasse, hvis vi har last med.
-		_cargo.Visible = _missions.HasCargo;
 
 		// Opdater teksten øverst.
 		UpdateHud();
