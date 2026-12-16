@@ -5,7 +5,7 @@
 
 [resource]
 script = ExtResource("1_script")
-Name = "GOAT El Lastbil"
+Name = "El Lastbil"
 Price = 2500
 Image = ExtResource("2_image")
 Speed = 700.0

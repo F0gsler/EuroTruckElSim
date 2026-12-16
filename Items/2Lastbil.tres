@@ -5,7 +5,7 @@
 
 [resource]
 script = ExtResource("1_script")
-Name = "Fine El Lastbil"
+Name = "Diesel Lastbil 2.0"
 Price = 500
 co2 = 50
 Image = ExtResource("2_image")

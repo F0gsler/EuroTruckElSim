@@ -199,7 +199,7 @@ public partial class MissionManager : Node2D
 		_status.Text = objective + direction
 			+ "\nLast: " + _missions.Crates + "/" + _truck.Handling.Cargo + " kasser"
 			+ " (" + MissionProgress.PayPerCrate + " kr pr. kasse)"
-			+ " | Batteri: " + Mathf.Round(_missions.BatteryPercent) + "%"
+			+ " | Tank: " + Mathf.Round(_missions.BatteryPercent) + "%"
 			+ " | Ture: " + _missions.Trips;
 
 		// Opdater batteri-bjælken.

@@ -10,9 +10,9 @@
 [ext_resource type="Texture2D" uid="uid://jcm252mcf65n" path="res://Sprites/Træ_02.png" id="8_trae2"]
 [ext_resource type="Texture2D" uid="uid://ctdsnkttxwte3" path="res://Sprites/Vej.png" id="9_vej"]
 [ext_resource type="Script" uid="uid://lpmmlcasbvho" path="res://Scripts/MissionManager.cs" id="10_missions"]
-[ext_resource type="Texture2D" uid="uid://lb71thnd3el7" path="res://Sprites/Varehus.png" id="11_varehus"]
-[ext_resource type="Texture2D" uid="uid://s803fhr11gnp" path="res://Sprites/Hus.png" id="12_hus"]
-[ext_resource type="Texture2D" uid="uid://bqvsprhj266et" path="res://Sprites/Tankstation.png" id="13_tankstation"]
+[ext_resource type="Texture2D" uid="uid://c1ajue843g7gf" path="res://Sprites/Varehus.png" id="11_varehus"]
+[ext_resource type="Texture2D" uid="uid://dxblpbtt0ke64" path="res://Sprites/Hus.png" id="12_hus"]
+[ext_resource type="Texture2D" uid="uid://dhteryypbftuf" path="res://Sprites/Tankstation.png" id="13_tankstation"]
 
 [node name="main" type="Node2D" unique_id=64739838]
 
