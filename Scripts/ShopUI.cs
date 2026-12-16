@@ -1,5 +1,6 @@
 using Godot;
 
+<<<<<<< HEAD
 // =====================================================================
 // ShopUI = shoppen, hvor man køber nye lastbiler.
 //
@@ -36,6 +37,25 @@ public partial class ShopUI : VBoxContainer
 		AddChild(_popup);
 
 		// Gå igennem alle filerne i mappen "Items". Hver fil er én lastbil.
+=======
+// Shoppen hvor man køber nye lastbiler
+public partial class ShopUI : VBoxContainer
+{
+	[Export] public Truck Truck;        // Lastbilen
+	[Export] public Node2D ShopStop;    // Hvor shoppen ligger
+
+	// Pop-up vindue til beskeder
+	private AcceptDialog _popup = new AcceptDialog();
+
+	// Kører en gang når spillet starter
+	public override void _Ready()
+	{
+		Visible = false; // Shoppen er skjult fra start
+		_popup.Title = "Shop";
+		AddChild(_popup);
+
+		// Lav en knap for hver lastbil i mappen "Items"
+>>>>>>> e255fff2bc2c316fcba5a11a4e9361d4312f6dea
 		foreach (string file in DirAccess.GetFilesAt("res://Items"))
 		{
 			// Indlæs lastbilen fra filen.
@@ -46,11 +66,15 @@ public partial class ShopUI : VBoxContainer
 			// Lav en knap med lastbilens navn, pris, fart og antal kasser.
 			var button = new Button();
 			button.Text = item.Name + " - " + item.Price + " kr (fart " + item.Speed + ", cargo " + item.Cargo + " kasser)";
+<<<<<<< HEAD
 
 			// Når man klikker på knappen, skal Buy køres med netop denne lastbil.
 			button.Pressed += () => Buy(item);
 
 			// Sæt knappen ind i shoppen, så den bliver vist.
+=======
+			button.Pressed += () => Buy(item); // Køb når man klikker
+>>>>>>> e255fff2bc2c316fcba5a11a4e9361d4312f6dea
 			AddChild(button);
 		}
 	}
@@ -63,7 +87,11 @@ public partial class ShopUI : VBoxContainer
 		return Mathf.Abs(Truck.GlobalPosition.X - ShopStop.GlobalPosition.X) < 150;
 	}
 
+<<<<<<< HEAD
 	// Kaldes af Godot, når der trykkes på en tast, som ingen andre har brugt.
+=======
+	// Tryk E ved shoppen for at åbne eller lukke den
+>>>>>>> e255fff2bc2c316fcba5a11a4e9361d4312f6dea
 	public override void _UnhandledKeyInput(InputEvent @event)
 	{
 		// Reager kun hvis:
@@ -93,28 +121,49 @@ public partial class ShopUI : VBoxContainer
 		}
 	}
 
+<<<<<<< HEAD
 	// Kaldes når man klikker på en lastbil-knap i shoppen.
+=======
+	// Prøv at købe en lastbil
+>>>>>>> e255fff2bc2c316fcba5a11a4e9361d4312f6dea
 	private void Buy(TruckHandling item)
 	{
 		if (Truck.Handling == item)
 		{
+<<<<<<< HEAD
 			// Man kører allerede i den lastbil, så der sker ingenting.
+=======
+			// Har den allerede
+>>>>>>> e255fff2bc2c316fcba5a11a4e9361d4312f6dea
 			_popup.DialogText = "Du kører allerede i " + item.Name;
 		}
 		else if (Truck.Money < item.Price)
 		{
+<<<<<<< HEAD
 			// Der er ikke penge nok i pungen.
+=======
+			// Ikke penge nok
+>>>>>>> e255fff2bc2c316fcba5a11a4e9361d4312f6dea
 			_popup.DialogText = "Du har ikke råd til " + item.Name;
 		}
 		else
 		{
+<<<<<<< HEAD
 			// Køb lastbilen: træk prisen fra pungen og skift lastbil.
 			Truck.Money -= item.Price; // -= betyder "træk fra"
+=======
+			// Betal og skift lastbil
+			Truck.Money -= item.Price;
+>>>>>>> e255fff2bc2c316fcba5a11a4e9361d4312f6dea
 			Truck.SetHandling(item);
 			_popup.DialogText = "Du købte " + item.Name + "\nPenge tilbage: " + Truck.Money + " kr";
 		}
 
+<<<<<<< HEAD
 		// Vis besked-boksen midt på skærmen.
 		_popup.PopupCentered();
+=======
+		_popup.PopupCentered(); // Vis beskeden
+>>>>>>> e255fff2bc2c316fcba5a11a4e9361d4312f6dea
 	}
 }
